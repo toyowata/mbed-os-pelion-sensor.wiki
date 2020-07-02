@@ -1,5 +1,3 @@
-Welcome to the mbed-os-pelion-sensor wiki!
-
 ## 1. Pelion Device Management tutorial with AWS IoT
 
 Plelion Device Management is the Pelion One of the services that make up the IoT Platform, securely managing IoT devices. You can
@@ -281,55 +279,57 @@ You can also press the blue LED button to increment the count value. This value 
 {"is_button_clicked":true,"count":2}
 ```
 
-## 5. ウェブサイトでの接続確認
-### 5.1 Pelion Device Managementポータルサイトでの確認
+## 5. Verify the connection on the website
+### 5.1 Check out the Pelion Device Management portal
 
-ポータルサイト側からデバイスが正常に登録されているかを確認します。
-ポータルサイトにログインします。メニュー [Device directory（デバイスID）] - [Devices（デバイス）] を選択し、デバイスが登録されているのを確認します。登録され、アクセス可能なデバイスは、`Status`フィールドに緑色のマークが付いています。
+Verify that the device is registered correctly from the portal site.
+Login to the portal site. From the menu, select [Device directory] - [Devices] to verify that the device is registered.
+Registered and accessible devices are marked green in the `Status` field.
 
 <img width="1358" alt="Screen Shot 2020-04-10 at 18.28.12.png" src="https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/75582/d209336e-de2f-4776-aea7-5e7c7cbb5a39.png">
 
-登録されているデバイスをクリックすると、各種情報が表示されます。
+When you click on a registered device, various information will be displayed.
 
 <img width="1358" alt="Screen Shot 2020-04-10 at 18.28.22.png" src="https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/75582/9ba97570-1185-b46a-86a1-2bee8ee025a3.png">
 
-[Resources（リソース）] タブをクリックすると、[OMA LWM2M仕様](https://omaspecworks.org/what-is-oma-specworks/iot/lightweight-m2m-lwm2m/)に準拠したデバイスのリソースパスが表示されます。
-`/3200/0/5501`（サンプルコードでカウンター値にとして使用しているDigital Inputに割り当てられたリソース）をクリックします。
+Click the [Resources] tab to view the [OMA LWM2M Specification](https://omaspecworks.org/what-is-oma-specworks/iot/lightweight-m2m-lwm2m/) compliant resource path of the device is displayed.
+Click on `/3200/0/5501` (the resource assigned to Digital Input, which is used as a counter value in the example code).
 
 <img width="1358" alt="Screen Shot 2020-04-10 at 18.29.13.png" src="https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/75582/2b07f2e7-22e7-4e81-6bf0-2c2dcf8646ef.png">
 
-`/3200/0/5501`をクリックすると、青LEDボタンを押すことでカウントアップされた数値がグラフ化され値が更新されます。
+When you click on `/3200/0/5501`, the counted-up value is graphed and the value is updated by pressing the blue LED button.
 
 <img width="600" src="https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/75582/9ab8107c-8a29-b0e4-e31b-00b98b452049.png">
 
-また、センサーから取得されたデータは、OMA LWM2M規格に準拠した以下のリソースパスに書き込まれています。これらの値も、該当するリソースをクリックすることで表示することが出来ます。
+In addition, the data obtained from the sensor is written to the following resource paths that comply with the OMA LWM2M standard. You can also view these values by clicking on the corresponding resource.
 
-|種別|リソースパス|単位|
+
+|Type|Resource path|unit|
 |---|---|---|
-|温度|/3303/0/5700|℃|
-|湿度|/3304/0/5700|%|
-|気圧|/3323/0/5700|hPa|
+|Temparature|/3303/0/5700|deg C|
+|Humidity|/3304/0/5700|%|
+|Pressure|/3323/0/5700|hPa|
 
-### 5.2 AWSマネジメントコンソールでの確認
+### 5.2 Check out the AWS Management Console
 
-ここまでの手順で、Pelion Device Managementサービスへに接続することが確認できました。このサンプルコードでは、AWS IoT Coreにも同時に接続することもできます。設定手順は[こちらの記事](https://aws.amazon.com/jp/blogs/news/data-analysis-visualization-and-alert-notification-for-mcu-devices-with-pdm/)を参照してください。
+Follow these steps to connect to the Pelion Device Management service has been confirmed. In this example code, you can also connect to AWS IoT Core at the same time. The setup instructions are [here](https://aws.amazon.com/jp/blogs/news/data-analysis-visualization-and- alert-notification-for-mcu-devices-with-pdm/).
 
-AWSマネジメントコンソールにログインし、AWS IoT Coreのページを表示します。
-左側のメニューから`テスト`を選択します。
+Log in to the AWS Management Console and go to the AWS IoT Core page.
+Select `Test` from the menu on the left side.
 
-MQTTクライアントが表示されるので、`トピックへサブスクライブする`を選択し、`トピックのサブスクリプション`のフィールドに`data/area-1/device-1`を入力し、`トピックへのサブスクライブ`ボタンを押します。
+When the MQTT client appears, select `subscribe to topic`, enter `data/area-1/device-1` in the `topic subscription` field and press the `subscribe to topic` button.
 
 <img width="600" src="https://dl.dropboxusercontent.com/s/if3hhfpeti7el5e/aws_topic1.png">
 
-デバイスから５秒ごとにメッセージがパブリッシュされ、AWSマネジドコンソール側に表示されます。
+A message is published every five seconds from the device and displayed on the AWS managed console side.
 
 <img width="600" src="https://dl.dropboxusercontent.com/s/fv5zy4gocpciakq/aws_topic2.png">
 
-また、`トピックへの発行`を選び、テキストボックスに`cmd/area-1/device-1`を入力し、`トピックに発行`ボタンを押します。
+Choose `Publish to topic`, type `cmd/area-1/device-1` in the text box and press the `Publish to topic` button.
 
 <img width="600" src="https://dl.dropboxusercontent.com/s/hnib661sk0xb1f5/aws_publish.png">
 
-メッセージが発行され、デバイス側のログとして表示されます。
+A message is issued and displayed in the device's log.
 
 ```
 [AWS] Message arrived:
@@ -338,38 +338,39 @@ MQTTクライアントが表示されるので、`トピックへサブスクラ
 }
 ```
 
-## 6. トラブルシューティング
+## 6. Trouble-shooting
 
-### 6.1 Wio 3Gターゲットボードに書き込めない場合
+### 6.1 If you can't write to the Wio 3G target board
 
-`Run program`ボタンを押しても、`Erasing Chip  0%`と表示され、プログラムが書き込めない場合があります。その場合は、以下のいずれかの方法を試してみてください。
+When the `Run program` button is pressed, the message `Erasing Chip 0%` is displayed and the program cannot be written.
+In that case, please try one of the following methods
 
-#### 6.1.1 ターゲットフラッシュを全消去する
+#### 6.1.1 Erase all target flashes
 
-* Mbed Studioを終了する
-* `erase.act`というファイル名のファイル（中身は空でかまいません）を作成する
-* デバイスのマスストレージドライブ（DAPLINK）に`erase.act`をコピーする
-* マスストレージドライブがアンマウントされ、再度マウントされるまで待つ
-* Mbed Studioを起動し、`Run program`ボタンを押して書き込む
+* Quit Mbed Studio
+* Create a file named `erase.act` (whose contents can be empty)
+* Copy `erase.act` to the device's mass storage drive (DAPLINK)
+* Wait until the mass storage drive is unmounted and remounted
+* Press the `Run program` button to write to Mbed Studio.
 
-#### 6.1.2 Terminalウィンドウから書き込む
+#### 6.1.2 Writing from Terminal Window
 
-* Mbed Studioを終了し、再度起動する
-* `Build program`ボタンでプログラムをビルドする（`Run program`ボタンは押さない）
-* プログラムがビルドされたら、メニュー[Terminal]-[New Terminal]を選択する
-* Terminal上で以下のコマンドを入力し、フラッシュメモリに書き込む（Windowsの場合はcopyコマンドを使用し、マウントされたドライブ名を指定する）
+* Quit and restart Mbed Studio
+* Click the `Build program` button to build the program (do not click the `Run program` button)
+* After the program is built, select [Terminal]-[New Terminal] on the menu
+* Enter the following command on the terminal to write to the flash memory (on Windows, use the `copy` command and specify the name of the mounted drive)
 
 ```
 $ cd mbed-os-pelion-sensor 
 $ cp BUILD/WIO_3G/ARMC6/mbed-os-pelion-sensor.bin /Volumes/DAPLINK
 ```
 
-* マスストレージドライブがアンマウントされ、再度マウントされるまで待つ
-* ボードの上のリセットボタンを押し、シリアルコンソール（`__ Seeed Wio 3G`）でデバイスのログを確認する
+* Wait until the mass storage drive is unmounted and remounted
+* Press the reset button on top of the board and check the device's log on the serial console (`__ Seeed Wio 3G`).
 
-## 7. その他の情報
+## 7. Other information
 
-ここでは、Seeed Wio 3G（セルラー接続）を使用する手順を説明しましたが、このサンプルコードは以下のMbed OS対応ターゲットボードでも動作することを確認しています。Mbed Studioを使用する場合は、ボードを接続すると自動的にターゲットが切り替わります。
+In this document, I've described the procedure for using Seeed Wio 3G (cellular connection). We have verified that the example code works on the following Mbed OS target boards. If you are using Mbed Studio, the target is automatically set when the board is connected.
  
 [Renesas GR-LYECHEE](https://os.mbed.com/platforms/Renesas-GR-LYCHEE/) (Wi-Fi)  
 [Renesas GR-PEACH](https://os.mbed.com/platforms/Renesas-GR-PEACH/) (Ethernet)  
